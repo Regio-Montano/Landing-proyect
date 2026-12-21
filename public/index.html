@@ -1,79 +1,72 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
-
-<!-- 🔥 VERIFICACIÓN DE DOMINIO -->
+<!-- VERIFICACIÓN DE DOMINIO -->
 <meta name="facebook-domain-verification" content="cfyv5cz68rnbppd4ddcguugjleci01" />
-
 <title>TradingPro — Domina los Mercados</title>
-
 <style>
   body { background: #000000; margin: 0; }
   #root { min-height: 100vh; }
 </style>
-
-<!-- META PIXEL (CORREGIDO) -->
+<!-- TikTok Pixel: Marketcorp TradingPro -->
 <script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-
+!function (w, d, t) {
+  w.TiktokAnalyticsObject = t;
+  var ttq = w[t] = w[t] || [];
+  ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"];
+  ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; };
+  for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+  ttq.instance = function (t) {
+    for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+    return e;
+  };
+  ttq.load = function (e, n) {
+    var r = "https://analytics.tiktok.com/i18n/pixel/events.js", o = n && n.partner;
+    ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = r;
+    ttq._t = ttq._t || {}; ttq._t[e] = +new Date;
+    ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+    n = d.createElement("script"); n.type = "text/javascript"; n.async = true;
+    n.src = r + "?sdkid=" + e + "&lib=" + t;
+    e = d.getElementsByTagName("script")[0]; e.parentNode.insertBefore(n, e);
+  };
+  ttq.load("DCKDTKJC77UB1FHRCHPG");
+  ttq.page();
+}(window, document, "ttq");
+</script>
+<!-- END TikTok Pixel -->
+<!-- META PIXEL -->
+<script>
+!function(f,b,e,v,n,t,s) {
+  if(f.fbq)return; n=f.fbq=function(){n.callMethod ? n.callMethod.apply(n,arguments) : n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n; n.push=n; n.loaded=!0; n.version='2.0'; n.queue=[];
+  t=b.createElement(e); t.async=!0; t.src=v; s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s);
+}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '2409580849556712');
 fbq('track', 'PageView');
 </script>
-
-<noscript>
-<img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2409580849556712&ev=PageView&noscript=1"/>
-</noscript>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2409580849556712&ev=PageView&noscript=1"/></noscript>
 <!-- END META PIXEL -->
-
 <!-- GOOGLE ADSENSE -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3584592275432977"
-crossorigin="anonymous"></script>
-
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3584592275432977" crossorigin="anonymous"></script>
 <!-- LIBRERÍAS -->
 <script src="https://cdn.tailwindcss.com"></script>
-
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.css"/>
-
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/intlTelInput.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/utils.js" defer></script>
-
 <!-- GEO SCRIPT -->
 <script>
 async function detectUserCountry(){
-try{
-const res=await fetch("/api/geo");
-const data=await res.json();
-
-let lang="es";
-
-if(data.country==="BR") lang="pt";
-if(data.country==="US") lang="en";
-
-window.APP_LANG=lang;
-
-console.log("Idioma detectado:",lang);
-}catch(err){
-window.APP_LANG="es";
-}
+  try {
+    const res = await fetch("/api/geo"); const data = await res.json();
+    let lang = "es"; if(data.country === "BR") lang = "pt"; if(data.country === "US") lang = "en";
+    window.APP_LANG = lang; console.log("Idioma detectado:", lang);
+  } catch(err) { window.APP_LANG = "es"; }
 }
 detectUserCountry();
 </script>
-
 </head>
-
-<body>
-<div id="root"></div>
-</body>
+<body><div id="root"></div></body>
 </html>
