@@ -131,6 +131,13 @@ const ModernLeadForm = () => {
       const saveData = await saveRes.json();
       if (!saveData.success) throw new Error("Error en registro");
 
+      // Report only successfully saved registrations to TikTok.
+      try {
+        if (typeof window.ttq?.track === "function") window.ttq.track("SubmitForm");
+      } catch (err) {
+        console.warn("TikTok event unavailable", err);
+      }
+
       // 🔥 3. DISPARO CORRECTO (TIMING + RETRY)
       setTimeout(() => {
         firePixelLead();
