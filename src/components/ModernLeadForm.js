@@ -7,7 +7,7 @@ import 'react-phone-input-2/lib/style.css'
 
 const API_BASE = "https://lead-verification.sy447014.workers.dev";
 
-const ModernLeadForm = () => {
+const ModernLeadForm = ({lang="es"}) => {
 
   const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
   const [status, setStatus] = useState('idle');
@@ -15,6 +15,15 @@ const ModernLeadForm = () => {
   const [country, setCountry] = useState('mx');
 
   const [step, setStep] = useState("form");
+  const [session] = useState(()=>{
+    try {
+      const id=sessionStorage.getItem("mc-registration")||crypto.randomUUID();
+      sessionStorage.setItem("mc-registration",id);
+      return id;
+    } catch { return crypto.randomUUID(); }
+  });
+  const [consent,setConsent]=useState(false);
+  const [ads,setAds]=useState(false);
   const [otp, setOtp] = useState("");
 
   useEffect(() => {
@@ -39,34 +48,11 @@ const ModernLeadForm = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // 🔥 PIXEL ROBUSTO (CON RETRY REAL)
-  const firePixelLead = () => {
-    console.log("🚀 INTENTANDO DISPARAR LEAD");
-
-    const tryFire = () => {
-      if (typeof window !== "undefined" && typeof window.fbq === "function") {
-
-        window.fbq('track', 'Lead', {
-          content_name: 'registro_completado',
-          value: 1,
-          currency: 'USD'
-        });
-
-        console.log("✅ fbq track ejecutado");
-
-      } else {
-        console.warn("⏳ fbq no listo, reintentando...");
-        setTimeout(tryFire, 500);
-      }
-    };
-
-    tryFire();
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (formData.phone.length < 7) {
+    if (!consent || status==="loading") return;
+    if (!/^\+[1-9]\d{7,14}$/.test(formatPhone())) {
       setMessage("Número inválido");
       setStatus("error");
       return;
@@ -79,7 +65,7 @@ const ModernLeadForm = () => {
       const res = await fetch(`${API_BASE}/send-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: formatPhone() })
+        body: JSON.stringify({ phone: formatPhone(), consent })
       });
 
       const data = await res.json();
@@ -89,12 +75,12 @@ const ModernLeadForm = () => {
       }
 
       setStep("otp");
-      setMessage("Ingresa el código 📲");
+      setMessage(lang==="pt"?"Digite o código 📲":"Ingresa el código 📲");
       setStatus("success");
 
     } catch (err) {
       setStatus("error");
-      setMessage("❌ Error enviando OTP");
+      setMessage(lang==="pt"?"Falha ao enviar o código":"Error al enviar el código");
     }
   };
 
@@ -109,46 +95,28 @@ const ModernLeadForm = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           phone: formatPhone(),
-          code: otp
+          code: otp, session, consent, ads, name:formData.name,email:formData.email,country,
+          language:lang,
+          ...Object.fromEntries([...new URLSearchParams(location.search)].filter(([k])=>(ads||!/(clid|braid)$/.test(k))&&/^(utm_(medium|campaign|content|source|term)|campaign_id|adset_id|ad_id|form_id|funnel|adset|ad|campaign|sub|gclid|gbraid|wbraid|ttclid|fbclid|twclid)$/.test(k)))
         })
       });
 
       const data = await res.json();
-      if (!data.success) throw new Error("Código incorrecto");
-
-      // 2. Guardar lead
-      const saveRes = await fetch(`${API_BASE}/save-lead`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formatPhone(),
-          country
-        })
-      });
-
-      const saveData = await saveRes.json();
-      if (!saveData.success) throw new Error("Error en registro");
-
-      // Report only successfully saved registrations to TikTok.
-      try {
-        if (typeof window.ttq?.track === "function") window.ttq.track("SubmitForm");
-      } catch (err) {
-        console.warn("TikTok event unavailable", err);
+      if (!res.ok || !data.success || !data.id || !data.receipt) {
+        throw new Error(data.error==="unverified" ? (lang==="pt"?"Código inválido":"Código incorrecto") :
+          (lang==="pt"?"Não foi possível confirmar o registro.":"No se pudo confirmar el registro."));
       }
-
-      // 🔥 3. DISPARO CORRECTO (TIMING + RETRY)
-      setTimeout(() => {
-        firePixelLead();
-      }, 300);
-
       setStatus("success");
-      setMessage("Listo, ya estás dentro. En unos minutos recibirás una llamada de nuestro equipo para finalizar tu activación. Contestar es importante para continuar.");
+      setMessage(lang==="pt"?"Cadastro confirmado.":"Registro confirmado.");
+      if (ads) {
+        window.dispatchEvent(new Event("mc:ads"));
+        try { window.fbq?.("track","Lead",{}, {eventID:data.id}); } catch {}
+        try { window.ttq?.track?.("SubmitForm",{}, {event_id:data.id}); } catch {}
+      }
 
     } catch (err) {
       setStatus("error");
-      setMessage(err.message);
+      setMessage(err instanceof TypeError ? (lang==="pt"?"Tente novamente.":"Vuelve a intentarlo.") : err.message);
     }
   };
 
@@ -230,7 +198,7 @@ const ModernLeadForm = () => {
   const hoverOut = e => { e.currentTarget.style.opacity = '1';    e.currentTarget.style.transform = 'translateY(0)'; };
 
   // ── 1. PANTALLA FINAL (registro completado) ───────────
-  if (status === 'success' && message.startsWith("Listo")) {
+  if (status === 'success' && /^(Registro|Cadastro) confirmado/.test(message)) {
     return (
       <motion.div
         style={cardStyle}
@@ -308,7 +276,7 @@ const ModernLeadForm = () => {
         </div>
 
         <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)', marginBottom: 8, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-          Pregunta {quizStep + 1} de {QUESTIONS.length}
+          {lang==="pt"?"Pergunta":"Pregunta"} {quizStep + 1} de {QUESTIONS.length}
         </p>
 
         <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', marginBottom: 20, lineHeight: 1.5 }}>
@@ -358,7 +326,7 @@ const ModernLeadForm = () => {
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
       <h2 style={{ fontSize: '1.4rem', fontWeight: 800, textAlign: 'center', marginBottom: '24px', color: '#ffffff', letterSpacing: '-0.01em' }}>
-        Regístrate 🚀
+        {lang==="pt"?"Cadastre-se":"Regístrate"} 🚀
       </h2>
 
       {message && (
@@ -369,11 +337,14 @@ const ModernLeadForm = () => {
 
       {step === "form" ? (
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+<label><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)}/>{lang==="pt"?"Autorizo o armazenamento dos meus dados e o contato sobre esta solicitação.":"Autorizo guardar mis datos y contactarme sobre esta solicitud."}</label>
+          <a href="/privacy.html" target="_blank" rel="noreferrer">{lang==="pt"?"Privacidade":"Privacidad"}</a>
+          <label><input type="checkbox" checked={ads} onChange={e=>setAds(e.target.checked)}/>{lang==="pt"?"Opcional. Aceito cookies e medição de conversões com Meta e TikTok.":"Opcional. Acepto cookies y medición de conversiones con Meta y TikTok."}</label>
 
           <input
             type="text"
             name="name"
-            placeholder="Nombre completo"
+            placeholder={lang==="pt"?"Nome completo":"Nombre completo"}
             value={formData.name}
             onChange={handleChange}
             style={inputStyle}
@@ -383,7 +354,7 @@ const ModernLeadForm = () => {
           <input
             type="email"
             name="email"
-            placeholder="correo@email.com"
+            placeholder={lang==="pt"?"E-mail":"Correo electrónico"}
             value={formData.email}
             onChange={handleChange}
             style={inputStyle}
@@ -410,7 +381,7 @@ const ModernLeadForm = () => {
             dropdownStyle={{ backgroundColor: '#111111', color: '#ffffff', border: '1px solid #0066FF' }}
           />
 
-          <button type="submit" style={btnStyle} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+          <button type="submit" disabled={status==="loading"} style={btnStyle} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
             {status === 'loading' ? <Loader className="animate-spin mx-auto" /> : "Enviar"}
           </button>
 
@@ -420,7 +391,7 @@ const ModernLeadForm = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
 
           <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem', marginBottom: 4 }}>
-            Ingresa el código que recibiste por SMS 📲
+            {lang==="pt"?"Digite o código recebido por SMS":"Ingresa el código que recibiste por SMS"} 📲
           </p>
 
           <input
@@ -431,7 +402,7 @@ const ModernLeadForm = () => {
             style={{ ...inputStyle, textAlign: 'center', fontSize: '1.4rem', letterSpacing: '0.3em' }}
           />
 
-          <button onClick={verifyOTP} style={btnStyle} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+          <button disabled={status==="loading" || !/^\d{6}$/.test(otp)} onClick={verifyOTP} style={btnStyle} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
             {status === 'loading' ? <Loader className="animate-spin mx-auto" /> : "Verificar código"}
           </button>
 
