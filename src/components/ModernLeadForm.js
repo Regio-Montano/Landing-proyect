@@ -9,6 +9,7 @@ const API_BASE = "https://lead-verification.sy447014.workers.dev";
 
 const ModernLeadForm = ({lang="es"}) => {
 
+  const [entryQuery] = useState(() => window.location.search);
   const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
   const [status, setStatus] = useState('idle');
   const [message, setMessage] = useState('');
@@ -97,7 +98,10 @@ const ModernLeadForm = ({lang="es"}) => {
           phone: formatPhone(),
           code: otp, session, consent, ads, name:formData.name,email:formData.email,country,
           language:lang,
-          ...Object.fromEntries([...new URLSearchParams(location.search)].filter(([k])=>(ads||!/(clid|braid)$/.test(k))&&/^(utm_(medium|campaign|content|source|term)|campaign_id|adset_id|ad_id|form_id|funnel|adset|ad|campaign|sub|gclid|gbraid|wbraid|ttclid|fbclid|twclid)$/.test(k)))
+          ...Object.fromEntries([...new URLSearchParams(entryQuery)].filter(([k])=>(ads||!/(clid|braid)$/.test(k))&&/^(utm_(medium|campaign|content|source|term)|campaign_id|adset_id|ad_id|form_id|funnel|adset|ad|campaign|sub|gclid|gbraid|wbraid|ttclid|fbclid|twclid)$/.test(k))),
+          campaign: ["campaign", "utm_campaign"]
+            .map(key => new URLSearchParams(entryQuery).get(key)?.trim())
+            .find(value => value && value.length <= 150 && !/[@\x00-\x1f]/.test(value))
         })
       });
 
