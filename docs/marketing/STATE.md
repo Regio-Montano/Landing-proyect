@@ -17,3 +17,6 @@
 Ticket 4654386: último estado conocido en espera de asignación; sin confirmación de causa ni de aceptación de documentos para persona física. La guía oficial permite editar información de verificación según permisos; no acredita que el contrato haya fallado por el tipo Business. Pendiente respuesta de soporte. No se cambiaron tipo de cuenta ni activos.
 
 Se prepara control de acceso de Pages para Creative Studio y dashboard mediante JWT de Cloudflare Access. Requiere configurar una aplicación Access y las variables CF_ACCESS_TEAM_DOMAIN y CF_ACCESS_AUD; sin ellas las rutas protegidas deniegan acceso. Validación local de firma, caducidad y audiencia realizada. No se acredita despliegue ni configuración de Access en producción. Hitos: 11/24 (45,8 %).
+
+- Privacidad: guardas Pages para Studio y dashboard añadidas al commit 5358817bf8f3df6ace16970165a5e11461c2d89f; prueba local de JWT correcta. GitHub Actions 53318847433 completó correctamente. Falta configurar Cloudflare Access y verificar acceso en el preview desplegado. Producción sin modificar.
+- No se pudo actualizar el ticket ni Notion desde las conexiones disponibles. Google y X sin cambios; ocho locuciones pendientes. Sin nuevos hitos acreditados.
