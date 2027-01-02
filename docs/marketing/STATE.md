@@ -11,3 +11,9 @@
 - Pendientes: acceso al centro Notion, validación IREV, identidad/licencias y clasificación de oferta, aprobación jurídica y de plataforma, revisión de creatividades, controles de producción y autorización de lanzamiento.
 - Rama de preview f91a44b: Cloudflare Pages y validación GitHub Actions finalizaron correctamente. El check automático Workers Builds falló; no se cambió código de Worker. Dashboard y biblioteca visual disponibles en /growth-dashboard.html y /growth-studio.html.
 - Verificados localmente 9 contenedores AVI, 35 JPEG y 9 SRT; el monitor se validó con un agregado sintético separado de producción. Los costos y KPI reales siguen sin importar.
+
+## 2027-01-02 · Privacidad y verificación TikTok
+
+Ticket 4654386: último estado conocido en espera de asignación; sin confirmación de causa ni de aceptación de documentos para persona física. La guía oficial permite editar información de verificación según permisos; no acredita que el contrato haya fallado por el tipo Business. Pendiente respuesta de soporte. No se cambiaron tipo de cuenta ni activos.
+
+Se prepara control de acceso de Pages para Creative Studio y dashboard mediante JWT de Cloudflare Access. Requiere configurar una aplicación Access y las variables CF_ACCESS_TEAM_DOMAIN y CF_ACCESS_AUD; sin ellas las rutas protegidas deniegan acceso. Validación local de firma, caducidad y audiencia realizada. No se acredita despliegue ni configuración de Access en producción. Hitos: 11/24 (45,8 %).
