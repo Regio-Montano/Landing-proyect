@@ -16,6 +16,6 @@ Revisión documental 2027-01-02. No constituye autorización jurídica. Oferta r
 | [Google Brasil](https://support.google.com/adspolicy/answer/15332527?co=GENIE.CountryCode%3DBR) | Determinar si oferta requiere verificación financiera y quién está autorizado. Revisar restricciones de personalización. |
 | [TikTok servicios financieros](https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-financial-services?lang=pt) | Revisar requisitos por mercado y categoría; comprobar permisos antes de publicar. |
 | [X política](https://business.x.com/en/help/ads-policies/ads-policy-update-log) | Consultar política vigente de productos financieros y elegibilidad específica, no asumir autorización por una categoría similar. |
-| Meta | Consultar normas publicitarias vigentes y restricciones de categoría, ubicación y datos antes de configurar. Pendiente revisión específica. |
+| [Meta categoría especial](https://eventsmanager.facebook.com/business/success/2-rocket) y [verificación de servicios financieros](https://srt.facebook.com/help/instagram/1277459436206293/) | Meta contempla categorías especiales y puede solicitar autorización del anunciante. El ejemplo público no acredita elegibilidad en Brasil; verificar reglas y cuenta antes de configurar. |
 
 Otros mercados: consultar MARKETS.md y fuentes oficiales locales antes de activar. Evitar promesas de rendimiento, testimonios ficticios, perfilado de vulnerabilidad y publicidad de oferta regulada como simple educación. Conservar evidencia de aprobación y revisión por país.

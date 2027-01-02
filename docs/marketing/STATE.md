@@ -9,3 +9,5 @@
 - Notion: fetch del centro 4475f837705b80908439d21d09f3bdf1 devuelve object_not_found. No se crearon centros alternativos. Cola local en NOTION-SYNC.md.
 - IREV: conexión HTTP 200 histórica; falta registro BR autorizado completo y confirmación remota. No se repitió GET ni se ejecutó POST. Token intacto.
 - Pendientes: acceso al centro Notion, validación IREV, identidad/licencias y clasificación de oferta, aprobación jurídica y de plataforma, revisión de creatividades, controles de producción y autorización de lanzamiento.
+- Rama de preview f91a44b: Cloudflare Pages y validación GitHub Actions finalizaron correctamente. El check automático Workers Builds falló; no se cambió código de Worker. Dashboard y biblioteca visual disponibles en /growth-dashboard.html y /growth-studio.html.
+- Verificados localmente 9 contenedores AVI, 35 JPEG y 9 SRT; el monitor se validó con un agregado sintético separado de producción. Los costos y KPI reales siguen sin importar.

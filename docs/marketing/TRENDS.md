@@ -10,4 +10,6 @@ Registrar hallazgo → hipótesis → creatividad → anuncio → landing → ex
 
 Exportar agregados diarios autorizados por fecha, país, plataforma, campaña, creatividad, variante y producto. Cada fila debe ser disjunta; no sumar alcance único entre campañas. Campos de medidas: consultar monitor.mjs. Usar una moneda común documentada. Ausencia se representa con null.
 
+Los costes directos deben incluir el gasto publicitario una sola vez. Los costes operativos, comisiones e impuestos se registran por separado. CPA usa FTD; Lead/FTD usa aceptados de la misma cohorte. El script no concilia datos automáticamente.
+
 `node monitor.mjs aggregates.json dashboard.json` y abrir dashboard.html para importar el resultado. No incluye datos personales ni conexiones externas. Los impuestos y comisiones deben incorporarse a costos operativos antes de interpretar el resultado como neto. Los datos de IREV requieren conciliación previa.
