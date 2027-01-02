@@ -1,14 +1,5 @@
-export async function onRequest(context) {
-
-  const country = context.request.cf?.country || "MX";
-
-  return new Response(
-    JSON.stringify({ country }),
-    {
-      headers: {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*"
-      }
-    }
-  );
+export async function onRequest({request}) {
+  const raw=String(request.cf?.country || '').toUpperCase();
+  const country=/^[A-Z]{2}$/.test(raw) && raw!=='XX' ? raw : null;
+  return Response.json({country},{headers:{'cache-control':'no-store'}});
 }

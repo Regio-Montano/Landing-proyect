@@ -87,7 +87,8 @@ const ModernLeadForm = ({lang="en",detectedCountry=""}) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           phone: formatPhone(),
-          code: otp, session, consent, ads, name:formData.name,email:formData.email,country,
+          code: otp, session, consent, ads, name:formData.name,email:formData.email,
+          country:detectedCountry ? detectedCountry.toLowerCase() : undefined,
           detected_country:detectedCountry, declared_country:country.toUpperCase(),
           language:lang,
           ...Object.fromEntries([...new URLSearchParams(entryQuery)].filter(([k])=>(ads||!/(clid|braid)$/.test(k))&&/^(utm_(medium|campaign|content|source|term)|campaign_id|adset_id|ad_id|form_id|funnel|adset|ad|campaign|sub|gclid|gbraid|wbraid|ttclid|fbclid|twclid)$/.test(k))),

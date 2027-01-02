@@ -11,4 +11,12 @@ for(const l of Object.keys(d)) for(const section of Object.keys(d.en)) {
   assert.deepEqual(Object.keys(d[l][section]),Object.keys(d.en[section]),l);
   for(const v of Object.values(d[l][section])) assert.ok(typeof v==='string' && v.trim(),l);
 }
-console.log('Geografías, preferencias, RTL y claves: OK');
+const geoSource=readFileSync(new URL('../functions/api/geo.js',import.meta.url),'utf8');
+const {onRequest}=await import('data:text/javascript;base64,'+Buffer.from(geoSource).toString('base64'));
+for(const cc of [...Object.keys(cases),'CY','GQ','MO']) {
+  const res=await onRequest({request:{cf:{country:cc}}});
+  assert.equal((await res.json()).country,cc);
+  assert.equal(res.headers.get('cache-control'),'no-store');
+}
+assert.equal((await (await onRequest({request:{}})).json()).country,null);
+console.log('Geografías, preferencias, RTL, claves, scripts y función IP: OK');
