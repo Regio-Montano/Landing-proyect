@@ -308,10 +308,6 @@ const ModernLeadForm = ({lang="en",detectedCountry=""}) => {
 
       {step === "form" ? (
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-<label><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)}/>{ui.consent}</label>
-          <a href="/?view=privacy" target="_blank" rel="noreferrer">{ui.privacy}</a>
-          <label><input type="checkbox" checked={ads} onChange={e=>setAds(e.target.checked)}/>{ui.ads}</label>
-
           <input
             type="text"
             name="name"
@@ -355,6 +351,23 @@ const ModernLeadForm = ({lang="en",detectedCountry=""}) => {
             containerStyle={{ width: '100%' }}
             dropdownStyle={{ backgroundColor: '#111111', color: '#ffffff', border: '1px solid #0066FF' }}
           />
+
+          <div style={{display:'flex',flexDirection:'column',gap:'4px',fontSize:'12px',lineHeight:1.5,color:'#b8bdc7',textAlign:'start'}}>
+            <label style={{display:'flex',alignItems:'flex-start',gap:'8px',minHeight:'24px',cursor:'pointer'}}>
+              <input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)}
+                style={{width:16,height:16,margin:'2px 0 0',flexShrink:0,accentColor:'#3399ff'}} />
+              <span>{ui.consent}</span>
+            </label>
+            <label style={{display:'flex',alignItems:'flex-start',gap:'8px',minHeight:'24px',cursor:'pointer'}}>
+              <input type="checkbox" checked={ads} onChange={e=>setAds(e.target.checked)}
+                style={{width:16,height:16,margin:'2px 0 0',flexShrink:0,accentColor:'#3399ff'}} />
+              <span>{ui.ads}</span>
+            </label>
+            <a href="/?view=privacy" target="_blank" rel="noreferrer"
+              style={{color:'#a9c7ff',textDecoration:'underline',textUnderlineOffset:'2px',alignSelf:'flex-start',minHeight:'24px',display:'inline-flex',alignItems:'center'}}>
+              {ui.privacy}
+            </a>
+          </div>
 
           <button type="submit" disabled={status==="loading"} style={btnStyle} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
             {status === 'loading' ? <Loader className="animate-spin mx-auto" /> : ui.send}
