@@ -315,7 +315,7 @@ const ModernLeadForm = ({lang="en",detectedCountry=""}) => {
           <input
             type="text"
             name="name"
-            placeholder=ui.name
+            placeholder={ui.name}
             value={formData.name}
             onChange={handleChange}
             style={inputStyle}
@@ -325,7 +325,7 @@ const ModernLeadForm = ({lang="en",detectedCountry=""}) => {
           <input
             type="email"
             name="email"
-            placeholder=ui.email
+            placeholder={ui.email}
             value={formData.email}
             onChange={handleChange}
             style={inputStyle}
