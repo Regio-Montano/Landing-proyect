@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketCorp · Creative Studio</title><style>
+body{font:16px system-ui;background:#071b30;color:#eef7ff;margin:2rem}main{max-width:1200px;margin:auto}a,button{color:#65e2c8}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}figure{margin:0;background:#123149;border-radius:12px;overflow:hidden}img{width:100%;display:block}figcaption{padding:.7rem}button{background:#123149;border:1px solid #65e2c8;border-radius:8px;padding:.6rem;cursor:pointer}dialog{background:#071b30;color:white;border:1px solid #65e2c8;max-width:85vw}dialog img{max-height:70vh;width:auto;max-width:75vw}
+</style><main><h1>MarketCorp · Creative Studio</h1><p>Brasil · borradores editoriales sin autorización de publicación.</p>
+<p><a href="/growth-dashboard.html">Dashboard</a> · <a href="https://github.com/Regio-Montano/Landing-proyect/blob/growth-preview-20270102/docs/marketing/CREATIVES.md">Guiones y fuentes</a></p>
+<h2>Estáticos</h2><section id="statics"></section><h2>Carruseles</h2><section id="carousels"></section><h2>Miniaturas</h2><section id="thumbs"></section>
+<dialog id="viewer"><button id="close">Cerrar</button> <button id="prev">Anterior</button> <button id="next">Siguiente</button><p id="caption"></p><img id="large" alt=""></dialog>
+</main><script>
+let pages=[],pos=0;const viewer=document.querySelector('#viewer'),large=document.querySelector('#large');
+function show(){large.src=pages[pos];large.alt='Creatividad '+(pos+1);document.querySelector('#caption').textContent=(pos+1)+' / '+pages.length}
+function card(parent,label,files){let f=document.createElement('figure'),im=document.createElement('img'),cap=document.createElement('figcaption');im.src='/growth-studio/'+files[0];im.alt=label;im.loading='lazy';let b=document.createElement('button');b.textContent='Ver '+label;b.onclick=()=>{pages=files.map(x=>'/growth-studio/'+x);pos=0;show();viewer.showModal()};cap.append(b);f.append(im,cap);document.querySelector(parent).append(f)}
+for(let i=1;i<=8;i++)card('#statics','estático '+i,['BR-STATIC-'+i+'.jpg']);
+for(let i=1;i<=4;i++)card('#carousels','carrusel '+i,Array.from({length:6},(_,j)=>'BR-CAROUSEL-'+i+'-'+(j+1)+'.jpg'));
+for(let i=1;i<=3;i++)card('#thumbs','miniatura '+i,['BR-THUMB-'+i+'.jpg']);
+document.querySelector('#close').onclick=()=>viewer.close();document.querySelector('#prev').onclick=()=>{pos=(pos+pages.length-1)%pages.length;show()};document.querySelector('#next').onclick=()=>{pos=(pos+1)%pages.length;show()};
+</script></html>

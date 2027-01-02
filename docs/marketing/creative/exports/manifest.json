@@ -1,0 +1,198 @@
+{
+  "language": "pt-BR",
+  "records": [
+    {
+      "id": "BR-REEL-1",
+      "concept": "risk",
+      "format": "9:16",
+      "duration_seconds": 15,
+      "video": "BR-REEL-1.avi",
+      "subtitles": "BR-REEL-1.srt",
+      "audio": "none",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-REEL-2",
+      "concept": "plan",
+      "format": "9:16",
+      "duration_seconds": 15,
+      "video": "BR-REEL-2.avi",
+      "subtitles": "BR-REEL-2.srt",
+      "audio": "none",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-REEL-3",
+      "concept": "signals",
+      "format": "9:16",
+      "duration_seconds": 15,
+      "video": "BR-REEL-3.avi",
+      "subtitles": "BR-REEL-3.srt",
+      "audio": "none",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-REEL-4",
+      "concept": "risk",
+      "format": "9:16",
+      "duration_seconds": 20,
+      "video": "BR-REEL-4.avi",
+      "subtitles": "BR-REEL-4.srt",
+      "audio": "none",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-REEL-5",
+      "concept": "plan",
+      "format": "9:16",
+      "duration_seconds": 20,
+      "video": "BR-REEL-5.avi",
+      "subtitles": "BR-REEL-5.srt",
+      "audio": "none",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-REEL-6",
+      "concept": "signals",
+      "format": "9:16",
+      "duration_seconds": 20,
+      "video": "BR-REEL-6.avi",
+      "subtitles": "BR-REEL-6.srt",
+      "audio": "none",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-YOUTUBE-1",
+      "concept": "risk",
+      "format": "16:9",
+      "duration_seconds": 15,
+      "video": "BR-YOUTUBE-1.avi",
+      "subtitles": "BR-YOUTUBE-1.srt",
+      "audio": "none",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-YOUTUBE-2",
+      "concept": "plan",
+      "format": "16:9",
+      "duration_seconds": 15,
+      "video": "BR-YOUTUBE-2.avi",
+      "subtitles": "BR-YOUTUBE-2.srt",
+      "audio": "none",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-YOUTUBE-3",
+      "concept": "signals",
+      "format": "16:9",
+      "duration_seconds": 15,
+      "video": "BR-YOUTUBE-3.avi",
+      "subtitles": "BR-YOUTUBE-3.srt",
+      "audio": "none",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-STATIC-1",
+      "file": "BR-STATIC-1.jpg",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-STATIC-2",
+      "file": "BR-STATIC-2.jpg",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-STATIC-3",
+      "file": "BR-STATIC-3.jpg",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-STATIC-4",
+      "file": "BR-STATIC-4.jpg",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-STATIC-5",
+      "file": "BR-STATIC-5.jpg",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-STATIC-6",
+      "file": "BR-STATIC-6.jpg",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-STATIC-7",
+      "file": "BR-STATIC-7.jpg",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-STATIC-8",
+      "file": "BR-STATIC-8.jpg",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-CAROUSEL-1",
+      "files": [
+        "BR-CAROUSEL-1-1.jpg",
+        "BR-CAROUSEL-1-2.jpg",
+        "BR-CAROUSEL-1-3.jpg",
+        "BR-CAROUSEL-1-4.jpg",
+        "BR-CAROUSEL-1-5.jpg",
+        "BR-CAROUSEL-1-6.jpg"
+      ],
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-CAROUSEL-2",
+      "files": [
+        "BR-CAROUSEL-2-1.jpg",
+        "BR-CAROUSEL-2-2.jpg",
+        "BR-CAROUSEL-2-3.jpg",
+        "BR-CAROUSEL-2-4.jpg",
+        "BR-CAROUSEL-2-5.jpg",
+        "BR-CAROUSEL-2-6.jpg"
+      ],
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-CAROUSEL-3",
+      "files": [
+        "BR-CAROUSEL-3-1.jpg",
+        "BR-CAROUSEL-3-2.jpg",
+        "BR-CAROUSEL-3-3.jpg",
+        "BR-CAROUSEL-3-4.jpg",
+        "BR-CAROUSEL-3-5.jpg",
+        "BR-CAROUSEL-3-6.jpg"
+      ],
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-CAROUSEL-4",
+      "files": [
+        "BR-CAROUSEL-4-1.jpg",
+        "BR-CAROUSEL-4-2.jpg",
+        "BR-CAROUSEL-4-3.jpg",
+        "BR-CAROUSEL-4-4.jpg",
+        "BR-CAROUSEL-4-5.jpg",
+        "BR-CAROUSEL-4-6.jpg"
+      ],
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-THUMB-1",
+      "file": "BR-THUMB-1.jpg",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-THUMB-2",
+      "file": "BR-THUMB-2.jpg",
+      "status": "local_draft"
+    },
+    {
+      "id": "BR-THUMB-3",
+      "file": "BR-THUMB-3.jpg",
+      "status": "local_draft"
+    }
+  ]
+}

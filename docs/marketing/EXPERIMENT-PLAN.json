@@ -1,0 +1,43 @@
+{
+  "status": "proposed_not_authorized",
+  "created": "2027-01-02",
+  "scope": "GrowthLanding preview only; no production traffic or spend",
+  "design": {
+    "unit": "eligible unique consenting visitor",
+    "allocation": "50:50, persistent assignment per experiment; implement before live use",
+    "eligibility": "adult audience in approved market, valid measurement consent",
+    "primary": "unique verified registrations / unique eligible assigned visitors",
+    "secondary": ["form starts / assigned visitors", "OTP approvals / OTP attempts", "accepted IREV leads / submitted leads when authorized"],
+    "guardrails": ["no consent bypass", "no duplicate lead", "no personal data in analytics", "no paid traffic without approval"],
+    "analysis": "two-sided two-proportion test alpha 0.05; 80% power; report absolute effect and 95% confidence interval",
+    "sample": "estimate per arm from baseline and minimum detectable effect before launch; no baseline available",
+    "stop": "fixed sample and at least 14 days; stop early only for safety or technical failure; otherwise inconclusive if sample unmet",
+    "multiplicity": "one primary comparison at a time; adjust for multiple comparisons if run together",
+    "budget": "not approved",
+    "limitations": "Preview uses simulated OTP; event mc:preview-experiment is local only and does not establish real verification or persistent assignment."
+  },
+  "experiments": [
+    {
+      "id": "BR-CRO-01",
+      "hypothesis": "A clear process headline may improve verified registration rate.",
+      "source": "INTELLIGENCE.md and POSITIONING.md; qualitative hypothesis",
+      "variable": "headline only",
+      "control": "mc_variant=a",
+      "treatment": "mc_variant=b",
+      "hold_constant": ["creative", "form", "traffic source", "language"],
+      "result": null,
+      "decision": "pending"
+    },
+    {
+      "id": "BR-CRO-02",
+      "hypothesis": "Alternate editorial art may improve form starts without reducing lead quality.",
+      "source": "CREATIVES.md; qualitative hypothesis",
+      "variable": "hero image",
+      "control": "creative=a",
+      "treatment": "creative=b",
+      "hold_constant": ["headline", "form", "traffic source", "language"],
+      "result": null,
+      "decision": "pending"
+    }
+  ]
+}
