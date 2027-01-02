@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 
 import ModernLeadForm from "./components/ModernLeadForm";
 import BenefitsSection from "./components/BenefitsSection";
-import TestimonialsSection from "./components/TestimonialsSection";
 import Footer from "./components/Footer";
 import ParticleField from "./components/ParticleField";
 
@@ -38,10 +37,7 @@ const App = () => {
       title1: "Domina el",
       titleAccent: "Trading",
       title2: "en 30 Días",
-      subtitle: "Aprende las estrategias exactas que usan los traders profesionales para generar ingresos consistentes en los mercados financieros.",
-      stat1n: "15,000+", stat1l: "Estudiantes",
-      stat2n: "98%",    stat2l: "Tasa de Éxito",
-      stat3n: "24/7",   stat3l: "Soporte",
+      subtitle: "Conoce los mercados y sus riesgos. Operar puede generar pérdidas.",
       reserve: "Reserva tu lugar — cupos limitados",
       start:   "Empieza tu camino en el trading ahora.",
       online:  "100% en línea · Registro gratuito · Acceso inmediato",
@@ -52,10 +48,7 @@ const App = () => {
       title1: "Domine o",
       titleAccent: "Trading",
       title2: "em 30 Dias",
-      subtitle: "Aprenda as estratégias exatas que traders profissionais usam para gerar renda consistente nos mercados financeiros.",
-      stat1n: "15.000+", stat1l: "Alunos",
-      stat2n: "98%",     stat2l: "Taxa de Sucesso",
-      stat3n: "24/7",    stat3l: "Suporte",
+      subtitle: "Conheça os mercados e seus riscos. Operar pode gerar perdas.",
       reserve: "Reserve sua vaga — vagas limitadas",
       start:   "Comece sua jornada no trading agora.",
       online:  "100% online · Registro gratuito · Acesso imediato",
@@ -141,23 +134,6 @@ const App = () => {
             {t.subtitle}
           </motion.p>
 
-          {/* Stats row */}
-          <motion.div
-            className="flex gap-10 mb-12"
-            variants={fadeUp} initial="hidden" animate="show" custom={3}
-          >
-            {[
-              [t.stat1n, t.stat1l],
-              [t.stat2n, t.stat2l],
-              [t.stat3n, t.stat3l],
-            ].map(([num, label]) => (
-              <div key={label} className="text-center">
-                <div className="font-extrabold text-2xl md:text-3xl" style={{ color: '#D4AF37' }}>{num}</div>
-                <div className="text-white/50 text-sm mt-1 uppercase tracking-widest">{label}</div>
-              </div>
-            ))}
-          </motion.div>
-
           {/* Lead form */}
           <motion.div
             className="w-full max-w-md"
@@ -230,7 +206,6 @@ const App = () => {
       <div className="section-line" />
 
       {/* ── TESTIMONIALS ─────────────────────────────── */}
-      <TestimonialsSection lang={lang} />
 
       <div className="section-line" />
 
