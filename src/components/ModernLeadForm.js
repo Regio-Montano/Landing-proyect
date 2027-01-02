@@ -1,19 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Loader } from 'lucide-react';
+import {copy} from '../i18n/copy';
+import {phoneLocalization} from '../i18n/phone';
 
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 
 const API_BASE = "https://lead-verification.sy447014.workers.dev";
 
-const ModernLeadForm = ({lang="es"}) => {
+const ModernLeadForm = ({lang="en",detectedCountry=""}) => {
 
   const [entryQuery] = useState(() => window.location.search);
   const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
   const [status, setStatus] = useState('idle');
   const [message, setMessage] = useState('');
-  const [country, setCountry] = useState('mx');
+  const [country, setCountry] = useState('us');
 
   const [step, setStep] = useState("form");
   const [session] = useState(()=>{
@@ -27,19 +29,8 @@ const ModernLeadForm = ({lang="es"}) => {
   const [ads,setAds]=useState(false);
   const [otp, setOtp] = useState("");
 
-  useEffect(() => {
-    const detectCountry = async () => {
-      try {
-        const res = await fetch("/api/geo");
-        const data = await res.json();
-        const detected = (data?.country || 'MX').toLowerCase();
-        setCountry(detected);
-      } catch {
-        setCountry('mx');
-      }
-    };
-    detectCountry();
-  }, []);
+  const {ui,quiz}=copy(lang);
+  useEffect(()=>{if(detectedCountry) setCountry(detectedCountry.toLowerCase());},[detectedCountry]);
 
   const formatPhone = () => {
     return `+${formData.phone}`;
@@ -54,7 +45,7 @@ const ModernLeadForm = ({lang="es"}) => {
 
     if (!consent || status==="loading") return;
     if (!/^\+[1-9]\d{7,14}$/.test(formatPhone())) {
-      setMessage("Número inválido");
+      setMessage("invalid");
       setStatus("error");
       return;
     }
@@ -66,22 +57,22 @@ const ModernLeadForm = ({lang="es"}) => {
       const res = await fetch(`${API_BASE}/send-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: formatPhone(), consent })
+        body: JSON.stringify({ phone: formatPhone(), consent, language:lang })
       });
 
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        throw new Error(data.error || "Error enviando OTP");
+        throw new Error("sendError");
       }
 
       setStep("otp");
-      setMessage(lang==="pt"?"Digite o código 📲":"Ingresa el código 📲");
+      setMessage("enterCode");
       setStatus("success");
 
     } catch (err) {
       setStatus("error");
-      setMessage(lang==="pt"?"Falha ao enviar o código":"Error al enviar el código");
+      setMessage("sendError");
     }
   };
 
@@ -97,6 +88,7 @@ const ModernLeadForm = ({lang="es"}) => {
         body: JSON.stringify({
           phone: formatPhone(),
           code: otp, session, consent, ads, name:formData.name,email:formData.email,country,
+          detected_country:detectedCountry, declared_country:country.toUpperCase(),
           language:lang,
           ...Object.fromEntries([...new URLSearchParams(entryQuery)].filter(([k])=>(ads||!/(clid|braid)$/.test(k))&&/^(utm_(medium|campaign|content|source|term)|campaign_id|adset_id|ad_id|form_id|funnel|adset|ad|campaign|sub|gclid|gbraid|wbraid|ttclid|fbclid|twclid)$/.test(k))),
           campaign: ["campaign", "utm_campaign"]
@@ -107,11 +99,10 @@ const ModernLeadForm = ({lang="es"}) => {
 
       const data = await res.json();
       if (!res.ok || !data.success || !data.id || !data.receipt) {
-        throw new Error(data.error==="unverified" ? (lang==="pt"?"Código inválido":"Código incorrecto") :
-          (lang==="pt"?"Não foi possível confirmar o registro.":"No se pudo confirmar el registro."));
+        throw new Error(data.error==="unverified" ? "invalidCode" : "saveError");
       }
       setStatus("success");
-      setMessage(lang==="pt"?"Cadastro confirmado.":"Registro confirmado.");
+      setMessage("success");
       if (ads) {
         window.dispatchEvent(new Event("mc:ads"));
         try { window.fbq?.("track","Lead",{}, {eventID:data.id}); } catch {}
@@ -120,7 +111,7 @@ const ModernLeadForm = ({lang="es"}) => {
 
     } catch (err) {
       setStatus("error");
-      setMessage(err instanceof TypeError ? (lang==="pt"?"Tente novamente.":"Vuelve a intentarlo.") : err.message);
+      setMessage(["invalidCode","saveError"].includes(err.message) ? err.message : "retry");
     }
   };
 
@@ -128,36 +119,11 @@ const ModernLeadForm = ({lang="es"}) => {
   const [quizStep, setQuizStep] = useState(0);
   const [blocked, setBlocked] = useState(null); // mensaje de bloqueo o null
 
-  const QUESTIONS = [
-    {
-      q: "¿Tienes experiencia previa en trading o inversiones?",
-      opts: [
-        { label: "No, soy principiante",  block: null },
-        { label: "Algo básico",            block: null },
-        { label: "Tengo experiencia",      block: null },
-      ],
-    },
-    {
-      q: "¿Necesitas consultar con alguien antes de tomar decisiones de inversión?",
-      opts: [
-        { label: "Soy independiente en mis decisiones financieras", block: null },
-        { label: "Necesito consultarlo con alguien",                block: null },
-      ],
-    },
-    {
-      q: "Para acceder a TradingPro necesitas una inversión de 199 USD. ¿Cuál describe tu situación real?",
-      opts: [
-        { label: "Puedo invertir 199 USD en mi desarrollo profesional ahora mismo", block: null },
-        { label: "No tengo capacidad de inversión en este momento", block: "Entendemos tu situación. Cuando estés listo estaremos aquí para ayudarte." },
-      ],
-    },
-    {
-      q: "Trabajamos únicamente con personas serias. Reservamos un espacio 1 a 1 exclusivo para ti. ¿Te comprometes?",
-      opts: [
-        { label: "✅ Me comprometo a asistir puntual y contestar la llamada de mi asesor", block: null },
-        { label: "❌ No puedo garantizar mi asistencia", block: "Solo trabajamos con personas comprometidas. Cuando estés listo, vuelve." },
-      ],
-    },
+  const QUESTIONS=[
+    {q:quiz.q1,opts:[{label:quiz.a11},{label:quiz.a12},{label:quiz.a13}]},
+    {q:quiz.q2,opts:[{label:quiz.a21},{label:quiz.a22}]},
+    {q:quiz.q3,opts:[{label:quiz.a31},{label:quiz.a32,block:'blocked'}]},
+    {q:quiz.q4,opts:[{label:quiz.a41},{label:quiz.a42,block:'blocked'}]}
   ];
 
   // ── Estilos reutilizables ─────────────────────────────
@@ -202,7 +168,7 @@ const ModernLeadForm = ({lang="es"}) => {
   const hoverOut = e => { e.currentTarget.style.opacity = '1';    e.currentTarget.style.transform = 'translateY(0)'; };
 
   // ── 1. PANTALLA FINAL (registro completado) ───────────
-  if (status === 'success' && /^(Registro|Cadastro) confirmado/.test(message)) {
+  if (status === 'success' && message === "success") {
     return (
       <motion.div
         style={cardStyle}
@@ -222,7 +188,7 @@ const ModernLeadForm = ({lang="es"}) => {
           </div>
           <div style={{ height: 1, background: 'linear-gradient(90deg, transparent, #0066FF, #D4AF37, transparent)', marginBottom: 24 }} />
           <p style={{ color: '#ffffff', fontSize: '1rem', lineHeight: 1.75, fontWeight: 500 }}>
-            {message}
+            {ui[message]}
           </p>
         </div>
       </motion.div>
@@ -250,7 +216,7 @@ const ModernLeadForm = ({lang="es"}) => {
           </div>
           <div style={{ height: 1, background: 'linear-gradient(90deg, transparent, #0066FF, transparent)', marginBottom: 20 }} />
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.95rem', lineHeight: 1.75 }}>
-            {blocked}
+            {quiz[blocked]}
           </p>
         </div>
       </motion.div>
@@ -280,7 +246,7 @@ const ModernLeadForm = ({lang="es"}) => {
         </div>
 
         <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)', marginBottom: 8, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-          {lang==="pt"?"Pergunta":"Pregunta"} {quizStep + 1} de {QUESTIONS.length}
+          {ui.question} {quizStep + 1} de {QUESTIONS.length}
         </p>
 
         <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', marginBottom: 20, lineHeight: 1.5 }}>
@@ -306,7 +272,7 @@ const ModernLeadForm = ({lang="es"}) => {
                 borderRadius: '10px',
                 cursor: 'pointer',
                 fontSize: '0.9rem',
-                textAlign: 'left',
+                textAlign: 'start',
                 lineHeight: 1.4,
                 transition: 'background 0.2s, border-color 0.2s',
               }}
@@ -330,25 +296,25 @@ const ModernLeadForm = ({lang="es"}) => {
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
       <h2 style={{ fontSize: '1.4rem', fontWeight: 800, textAlign: 'center', marginBottom: '24px', color: '#ffffff', letterSpacing: '-0.01em' }}>
-        {lang==="pt"?"Cadastre-se":"Regístrate"} 🚀
+        {ui.register} 🚀
       </h2>
 
       {message && (
         <div style={{ textAlign: 'center', marginBottom: '16px', fontWeight: 600, fontSize: '0.9rem', color: '#f87171' }}>
-          {message}
+          {ui[message]}
         </div>
       )}
 
       {step === "form" ? (
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-<label><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)}/>{lang==="pt"?"Autorizo o armazenamento dos meus dados e o contato sobre esta solicitação.":"Autorizo guardar mis datos y contactarme sobre esta solicitud."}</label>
-          <a href="/privacy.html" target="_blank" rel="noreferrer">{lang==="pt"?"Privacidade":"Privacidad"}</a>
-          <label><input type="checkbox" checked={ads} onChange={e=>setAds(e.target.checked)}/>{lang==="pt"?"Opcional. Aceito cookies e medição de conversões com Meta e TikTok.":"Opcional. Acepto cookies y medición de conversiones con Meta y TikTok."}</label>
+<label><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)}/>{ui.consent}</label>
+          <a href="/?view=privacy" target="_blank" rel="noreferrer">{ui.privacy}</a>
+          <label><input type="checkbox" checked={ads} onChange={e=>setAds(e.target.checked)}/>{ui.ads}</label>
 
           <input
             type="text"
             name="name"
-            placeholder={lang==="pt"?"Nome completo":"Nombre completo"}
+            placeholder=ui.name
             value={formData.name}
             onChange={handleChange}
             style={inputStyle}
@@ -358,7 +324,7 @@ const ModernLeadForm = ({lang="es"}) => {
           <input
             type="email"
             name="email"
-            placeholder={lang==="pt"?"E-mail":"Correo electrónico"}
+            placeholder=ui.email
             value={formData.email}
             onChange={handleChange}
             style={inputStyle}
@@ -367,9 +333,13 @@ const ModernLeadForm = ({lang="es"}) => {
 
           <PhoneInput
             country={country}
+            localization={phoneLocalization(lang)}
+            searchPlaceholder={ui.search}
+            placeholder={ui.phone}
+            inputProps={{"aria-label":ui.phone}}
             enableSearch={true}
             value={formData.phone}
-            onChange={(value) => setFormData({ ...formData, phone: value })}
+            onChange={(value, detail) => {setFormData(prev=>({...prev,phone:value})); if(detail?.countryCode) setCountry(detail.countryCode);}}
             inputStyle={{
               width: '100%', height: '48px',
               backgroundColor: '#111111', color: '#ffffff',
@@ -386,7 +356,7 @@ const ModernLeadForm = ({lang="es"}) => {
           />
 
           <button type="submit" disabled={status==="loading"} style={btnStyle} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
-            {status === 'loading' ? <Loader className="animate-spin mx-auto" /> : "Enviar"}
+            {status === 'loading' ? <Loader className="animate-spin mx-auto" /> : ui.send}
           </button>
 
         </form>
@@ -395,7 +365,7 @@ const ModernLeadForm = ({lang="es"}) => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
 
           <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem', marginBottom: 4 }}>
-            {lang==="pt"?"Digite o código recebido por SMS":"Ingresa el código que recibiste por SMS"} 📲
+            {ui.otpPrompt} 📲
           </p>
 
           <input
@@ -407,7 +377,7 @@ const ModernLeadForm = ({lang="es"}) => {
           />
 
           <button disabled={status==="loading" || !/^\d{6}$/.test(otp)} onClick={verifyOTP} style={btnStyle} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
-            {status === 'loading' ? <Loader className="animate-spin mx-auto" /> : "Verificar código"}
+            {status === 'loading' ? <Loader className="animate-spin mx-auto" /> : ui.verify}
           </button>
 
         </div>

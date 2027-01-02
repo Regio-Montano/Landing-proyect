@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
 <!-- VERIFICACIÓN DE DOMINIO -->
 <meta name="facebook-domain-verification" content="cfyv5cz68rnbppd4ddcguugjleci01" />
-<title>TradingPro — Domina los Mercados</title>
+<title>TradingPro</title>
+<meta name="description" content="Explore markets and their risks.">
 <style>
   body { background: #000000; margin: 0; }
   #root { min-height: 100vh; }
 </style>
-<!-- TikTok Pixel: Marketcorp TradingPro -->
 <script>
+window.addEventListener('mc:ads', function loadPixels(){
+  if(window.__mcPixelsLoaded) return;
+  window.__mcPixelsLoaded=true;
+
+
 !function (w, d, t) {
   w.TiktokAnalyticsObject = t;
   var ttq = w[t] = w[t] || [];
@@ -35,10 +40,11 @@
   ttq.load("DCKDTKJC77UB1FHRCHPG");
   ttq.page();
 }(window, document, "ttq");
-</script>
-<!-- END TikTok Pixel -->
-<!-- META PIXEL -->
-<script>
+
+
+
+
+
 !function(f,b,e,v,n,t,s) {
   if(f.fbq)return; n=f.fbq=function(){n.callMethod ? n.callMethod.apply(n,arguments) : n.queue.push(arguments)};
   if(!f._fbq)f._fbq=n; n.push=n; n.loaded=!0; n.version='2.0'; n.queue=[];
@@ -46,27 +52,21 @@
 }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '2409580849556712');
 fbq('track', 'PageView');
+
+
+
+
+
+
+
+  var ads=document.createElement('script'); ads.async=true; ads.crossOrigin='anonymous';
+  ads.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3584592275432977';
+  document.head.appendChild(ads);
+});
 </script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2409580849556712&ev=PageView&noscript=1"/></noscript>
-<!-- END META PIXEL -->
-<!-- GOOGLE ADSENSE -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3584592275432977" crossorigin="anonymous"></script>
-<!-- LIBRERÍAS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.css"/>
-<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/intlTelInput.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/utils.js" defer></script>
-<!-- GEO SCRIPT -->
-<script>
-async function detectUserCountry(){
-  try {
-    const res = await fetch("/api/geo"); const data = await res.json();
-    let lang = "es"; if(data.country === "BR") lang = "pt"; if(data.country === "US") lang = "en";
-    window.APP_LANG = lang; console.log("Idioma detectado:", lang);
-  } catch(err) { window.APP_LANG = "es"; }
-}
-detectUserCountry();
-</script>
+
+
+
 </head>
 <body><div id="root"></div></body>
 </html>

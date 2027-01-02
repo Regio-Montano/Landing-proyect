@@ -1,24 +1,13 @@
 import React from "react";
+import {copy} from "../i18n/copy";
 
 const GOLD = "#D4AF37";
 const BLUE = "#0066FF";
 
 const Footer = ({ lang = "es" }) => {
 
-  const text = {
-    es: {
-      rights: "Todos los derechos reservados.",
-      privacy: "Tus datos se usan únicamente para fines de contacto e información.",
-      policyLink: "Política de Privacidad",
-    },
-    pt: {
-      rights: "Todos os direitos reservados.",
-      privacy: "Seus dados são usados apenas para contato e informações.",
-      policyLink: "Política de Privacidade",
-    },
-  };
-
-  const t = text[lang] ?? text.es;
+  const {ui}=copy(lang);
+  const t={rights:ui.rights,privacy:ui.privacyText,policyLink:ui.privacy};
 
   return (
     <footer
@@ -48,7 +37,7 @@ const Footer = ({ lang = "es" }) => {
       </p>
 
       <a
-        href="/privacy.html"
+        href="/?view=privacy"
         style={{
           color: BLUE,
           fontSize: "0.8rem",

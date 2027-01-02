@@ -1,4 +1,5 @@
 import React from "react";
+import {copy} from "../i18n/copy";
 import { motion } from "framer-motion";
 
 const ICONS = ["⚡", "📚", "🌐", "🎯"];
@@ -7,32 +8,9 @@ const GOLD = "#D4AF37";
 
 const BenefitsSection = ({ lang = "es" }) => {
 
-  const text = {
-    es: {
-      eyebrow: "Por qué elegirnos",
-      title: "¿Qué Obtendrás con",
-      titleAccent: "TradingPro?",
-      benefits: [
-        { icon: "⚡", title: "Estrategias Probadas", desc: "Técnicas validadas por traders profesionales con años de experiencia en los mercados." },
-        { icon: "📚", title: "Material Exclusivo",   desc: "Acceso a contenido de alta calidad: videos, guías y herramientas de análisis." },
-        { icon: "🌐", title: "Comunidad LATAM",      desc: "Únete a miles de traders activos que operan y crecen juntos en toda Latinoamérica." },
-        { icon: "🎯", title: "Mentorías 1 a 1",      desc: "Sesiones personalizadas con expertos que te guían en cada paso del proceso." },
-      ],
-    },
-    pt: {
-      eyebrow: "Por que nos escolher",
-      title: "O que você terá com",
-      titleAccent: "TradingPro?",
-      benefits: [
-        { icon: "⚡", title: "Estratégias Comprovadas", desc: "Técnicas validadas por traders profissionais com anos de experiência nos mercados." },
-        { icon: "📚", title: "Material Exclusivo",      desc: "Acesso a conteúdo de alta qualidade: vídeos, guias e ferramentas de análise." },
-        { icon: "🌐", title: "Comunidade LATAM",        desc: "Junte-se a milhares de traders ativos que operam e crescem juntos na América Latina." },
-        { icon: "🎯", title: "Mentorias 1 a 1",         desc: "Sessões personalizadas com especialistas que te guiam em cada etapa do processo." },
-      ],
-    },
-  };
-
-  const t = text[lang] ?? text.es;
+  const {benefits:b}=copy(lang);
+  const t={eyebrow:b.eyebrow,title:b.benefitsTitle,titleAccent:"TradingPro",
+    benefits:[1,2,3,4].map((n,i)=>({icon:ICONS[i],title:b["b"+n],desc:b["d"+n]}))};
 
   return (
     <section

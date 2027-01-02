@@ -5,6 +5,8 @@ import ModernLeadForm from "./components/ModernLeadForm";
 import BenefitsSection from "./components/BenefitsSection";
 import Footer from "./components/Footer";
 import ParticleField from "./components/ParticleField";
+import {copy} from "./i18n/copy";
+import {languages,chooseLanguage,direction,readLanguage,saveLanguage} from "./i18n/locale.mjs";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -16,47 +18,33 @@ const fadeUp = {
 };
 
 const App = () => {
-  const [lang, setLang] = useState("es");
-
-  useEffect(() => {
-    const detectCountry = async () => {
-      try {
-        const res = await fetch("/api/geo");
-        const data = await res.json();
-        setLang(data.country === "BR" ? "pt" : "es");
-      } catch {
-        setLang("es");
-      }
-    };
-    detectCountry();
-  }, []);
-
-  const text = {
-    es: {
-      badge: "⚡ Cupos Limitados — Cierra en 48h",
-      title1: "Domina el",
-      titleAccent: "Trading",
-      title2: "en 30 Días",
-      subtitle: "Conoce los mercados y sus riesgos. Operar puede generar pérdidas.",
-      reserve: "Reserva tu lugar — cupos limitados",
-      start:   "Empieza tu camino en el trading ahora.",
-      online:  "100% en línea · Registro gratuito · Acceso inmediato",
-      ctaSection: "¿Listo para transformar tu vida financiera?",
-    },
-    pt: {
-      badge: "⚡ Vagas Limitadas — Fecha em 48h",
-      title1: "Domine o",
-      titleAccent: "Trading",
-      title2: "em 30 Dias",
-      subtitle: "Conheça os mercados e seus riscos. Operar pode gerar perdas.",
-      reserve: "Reserve sua vaga — vagas limitadas",
-      start:   "Comece sua jornada no trading agora.",
-      online:  "100% online · Registro gratuito · Acesso imediato",
-      ctaSection: "Pronto para transformar sua vida financeira?",
-    },
-  };
-
-  const t = text[lang] ?? text.es;
+  const [country,setCountry]=useState('');
+  const [lang,setLang]=useState(()=>chooseLanguage('',navigator.languages,readLanguage()));
+  useEffect(()=>{
+    const controller=new AbortController();
+    fetch('/api/geo',{signal:controller.signal}).then(r=>r.ok?r.json():{}).then(data=>{
+      const cc=/^[A-Z]{2}$/.test(data.country)?data.country:'';
+      setCountry(cc); setLang(chooseLanguage(cc,navigator.languages,readLanguage()));
+    }).catch(()=>{});
+    return ()=>controller.abort();
+  },[]);
+  useEffect(()=>{
+    document.documentElement.lang=lang;
+    document.documentElement.dir=direction(lang);
+    document.title="TradingPro — "+copy(lang).hero.title;
+    const meta=document.querySelector('meta[name="description"]');
+    if(meta) meta.content=copy(lang).hero.subtitle;
+  },[lang]);
+  const changeLanguage=(value)=>{saveLanguage(value);setLang(value);};
+  const t=copy(lang).hero;
+  const privacy=new URLSearchParams(window.location.search).get('view')==='privacy';
+  if(privacy) return <main style={{padding:'3rem',color:'white',background:'#000',minHeight:'100vh'}}>
+    <LanguagePicker lang={lang} onChange={changeLanguage}/>
+    <h1>{copy(lang).ui.privacy}</h1><p>{copy(lang).ui.privacyText}</p>
+    <p>{copy(lang).ui.consent}</p><p>{copy(lang).ui.ads}</p>
+    <p>{copy(lang).ui.contact}: <a href="mailto:info@marketcorp.org">info@marketcorp.org</a></p>
+    <a href="/">{copy(lang).ui.register}</a>
+  </main>;
 
   return (
     <motion.div
@@ -67,6 +55,7 @@ const App = () => {
       transition={{ duration: 0.6 }}
     >
 
+      <LanguagePicker lang={lang} onChange={changeLanguage}/>
       {/* ── HERO: VIDEO BACKGROUND ───────────────────── */}
       <div className="hero-video-wrap" style={{ minHeight: "100vh" }}>
 
@@ -119,10 +108,7 @@ const App = () => {
             style={{ fontSize: "clamp(2.5rem, 6vw, 5.5rem)", letterSpacing: "-0.02em" }}
             variants={fadeUp} initial="hidden" animate="show" custom={1}
           >
-            {t.title1}{" "}
-            <span className="text-gold-gradient">{t.titleAccent}</span>
-            <br />
-            {t.title2}
+            <span className="text-gold-gradient">{t.title}</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -140,7 +126,7 @@ const App = () => {
             variants={fadeUp} initial="hidden" animate="show" custom={4}
           >
             <div className="glass-card p-1 animate-pulse-glow">
-              <ModernLeadForm lang={lang} />
+              <ModernLeadForm lang={lang} detectedCountry={country} />
             </div>
           </motion.div>
 
@@ -196,7 +182,7 @@ const App = () => {
             viewport={{ once: true }}
           >
             <div className="glass-card-gold p-1">
-              <ModernLeadForm lang={lang} />
+              <ModernLeadForm lang={lang} detectedCountry={country} />
             </div>
           </motion.div>
 
@@ -260,7 +246,7 @@ const App = () => {
             viewport={{ once: true }}
           >
             <div className="glass-card p-1">
-              <ModernLeadForm lang={lang} />
+              <ModernLeadForm lang={lang} detectedCountry={country} />
             </div>
           </motion.div>
 
@@ -274,4 +260,11 @@ const App = () => {
   );
 };
 
+function LanguagePicker({lang,onChange}) {
+  return <label style={{position:'absolute',top:12,insetInlineEnd:16,zIndex:10,color:'white',background:'#111',padding:'8px',borderRadius:8}}>
+    {copy(lang).ui.language} <select value={lang} onChange={e=>onChange(e.target.value)} style={{background:'#111',color:'white'}}>
+      {Object.entries(languages).map(([code,name])=><option key={code} value={code} lang={code}>{name}</option>)}
+    </select>
+  </label>;
+}
 export default App;
